@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gourmet Oasis - Stol Band Qilish</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-amber-50 text-gray-800 font-sans flex flex-col min-h-screen">
+
+    <!-- 1. NAVIGATSIYA PANELI -->
+    {% include 'partials/navbar.html' %}
+
+    <!-- 2. SAHIFA SARLAVHASI (HEADER BANNER) -->
+    <section class="relative bg-gray-900 text-white py-20 flex items-center">
+        <div class="absolute inset-0 z-0 opacity-40 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1920&q=80');"></div>
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <span class="text-amber-400 font-semibold tracking-widest uppercase text-sm">Unutilmas Oqshom</span>
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight mt-2">
+                Stol <span class="text-amber-500">Band Qilish</span>
+            </h1>
+            <p class="text-gray-300 max-w-2xl mx-auto mt-4 text-base sm:text-lg">
+                Oilaviy kechki ovqat, romantik uchrashuv yoki biznes tushlik uchun o'zingizga qulay filial va vaqtni oldindan band qiling.
+            </p>
+        </div>
+    </section>
+
+    <!-- 3. ASOSIY BAND QILISH QISMI -->
+    <section class="py-16 flex-grow">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <!-- Muvaffaqiyat yoki xatolik xabari -->
+            {% if success %}
+                <div class="mb-8 p-4 rounded-2xl border bg-green-50 border-green-200 text-green-800 flex items-center justify-between shadow-sm">
+                    <div class="flex items-center space-x-3">
+                        <i class="fa-solid fa-circle-check text-green-600 text-xl"></i>
+                        <span class="font-medium">{{ success }}</span>
+                    </div>
+                    <button onclick="this.parentElement.remove()" class="text-gray-400 hover:text-gray-600">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            {% endif %}
+
+            {% if error %}
+                <div class="mb-8 p-4 rounded-2xl border bg-red-50 border-red-200 text-red-800 flex items-center justify-between shadow-sm">
+                    <div class="flex items-center space-x-3">
+                        <i class="fa-solid fa-circle-exclamation text-red-600 text-xl"></i>
+                        <span class="font-medium">{{ error }}</span>
+                    </div>
+                    <button onclick="this.parentElement.remove()" class="text-gray-400 hover:text-gray-600">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            {% endif %}
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-10 items-start">
+                
+                <!-- CHAP TOMON: BAND QILISH FORMASI -->
+                <div class="lg:col-span-2 bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-amber-100">
+                    <div class="mb-8">
+                        <span class="text-amber-600 font-semibold tracking-wider uppercase text-xs">Onlayn Bron</span>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 mt-1">Ma'lumotlaringizni kiriting</h2>
+                        <p class="text-sm text-gray-500 mt-1">Administratorimiz 15 daqiqa ichida siz bilan bog'lanib, bandlovni tasdiqlaydi.</p>
+                    </div>
+
+                    <form method="POST" action="{% url 'reservation' %}" class="space-y-6">
+                        {% csrf_token %}
+
+                        <!-- 1-qator: Ism va Telefon -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label for="full_name" class="block text-sm font-semibold text-gray-700 mb-2">
+                                    Ism va familiyangiz <span class="text-red-500">*</span>
+                                </label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-amber-500">
+                                        <i class="fa-solid fa-user"></i>
+                                    </span>
+                                    <input type="text" id="full_name" name="full_name" required placeholder="Masalan: Sardor Rahimov"
+                                        class="w-full pl-11 pr-4 py-3 bg-amber-50/40 border border-amber-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white transition">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="phone" class="block text-sm font-semibold text-gray-700 mb-2">
+                                    Telefon raqamingiz <span class="text-red-500">*</span>
+                                </label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-amber-500">
+                                        <i class="fa-solid fa-phone"></i>
+                                    </span>
+                                    <input type="tel" id="phone" name="phone" required placeholder="+998 90 123 45 67"
+                                        class="w-full pl-11 pr-4 py-3 bg-amber-50/40 border border-amber-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white transition">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2-qator: Filial va Mehmonlar soni -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label for="branch" class="block text-sm font-semibold text-gray-700 mb-2">
+                                    Filialni tanlang <span class="text-red-500">*</span>
+                                </label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-amber-500">
+                                        <i class="fa-solid fa-location-dot"></i>
+                                    </span>
+                                    <select id="branch" name="branch" required
+                                        class="w-full pl-11 pr-4 py-3 bg-amber-50/40 border border-amber-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white transition appearance-none">
+                                        <option value="" disabled selected>Filialni tanlang...</option>
+                                        {% for b in branches %}
+                                            <option value="{{ b.id }}">{{ b.name }} ({{ b.address }})</option>
+                                        {% endfor %}
+                                    </select>
+                                    <span class="absolute inset-y-0 right-0 pr-4 flex items-center text-gray-400 pointer-events-none">
+                                        <i class="fa-solid fa-chevron-down text-xs"></i>
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="guests" class="block text-sm font-semibold text-gray-700 mb-2">
+                                    Mehmonlar soni <span class="text-red-500">*</span>
+                                </label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-amber-500">
+                                        <i class="fa-solid fa-users"></i>
+                                    </span>
+                                    <select id="guests" name="guests" required
+                                        class="w-full pl-11 pr-4 py-3 bg-amber-50/40 border border-amber-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white transition appearance-none">
+                                        <option value="1">1 kishi</option>
+                                        <option value="2" selected>2 kishi</option>
+                                        <option value="3">3 kishi</option>
+                                        <option value="4">4 kishi</option>
+                                        <option value="6">5-6 kishi (Oilaviy stol)</option>
+                                        <option value="10">7-10 kishi (Katta davra)</option>
+                                        <option value="15">10+ kishi (Banket / VIP)</option>
+                                    </select>
+                                    <span class="absolute inset-y-0 right-0 pr-4 flex items-center text-gray-400 pointer-events-none">
+                                        <i class="fa-solid fa-chevron-down text-xs"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 3-qator: Sana va Vaqt -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label for="date" class="block text-sm font-semibold text-gray-700 mb-2">
+                                    Sana <span class="text-red-500">*</span>
+                                </label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-amber-500">
+                                        <i class="fa-solid fa-calendar-days"></i>
+                                    </span>
+                                    <input type="date" id="date" name="date" required
+                                        class="w-full pl-11 pr-4 py-3 bg-amber-50/40 border border-amber-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white transition">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="time" class="block text-sm font-semibold text-gray-700 mb-2">
+                                    Kelish vaqti <span class="text-red-500">*</span>
+                                </label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-amber-500">
+                                        <i class="fa-solid fa-clock"></i>
+                                    </span>
+                                    <input type="time" id="time" name="time" value="19:00" required
+                                        class="w-full pl-11 pr-4 py-3 bg-amber-50/40 border border-amber-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white transition">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 4-qator: Joylashuv / Zona tanlash -->
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-3">
+                                Zal yoki zona tanlovi
+                            </label>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="zone" value="main" class="peer sr-only" checked>
+                                    <div class="p-4 rounded-2xl border border-amber-200 bg-amber-50/30 peer-checked:border-amber-500 peer-checked:bg-amber-500 peer-checked:text-white transition text-center space-y-1">
+                                        <i class="fa-solid fa-utensils text-lg"></i>
+                                        <p class="font-bold text-sm">Asosiy Zal</p>
+                                        <p class="text-xs opacity-80">Jonli musiqa va shinam muhit</p>
+                                    </div>
+                                </label>
+
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="zone" value="terrace" class="peer sr-only">
+                                    <div class="p-4 rounded-2xl border border-amber-200 bg-amber-50/30 peer-checked:border-amber-500 peer-checked:bg-amber-500 peer-checked:text-white transition text-center space-y-1">
+                                        <i class="fa-solid fa-leaf text-lg"></i>
+                                        <p class="font-bold text-sm">Yozgi Terrasa</p>
+                                        <p class="text-xs opacity-80">Ochiq havo va go'zal manzara</p>
+                                    </div>
+                                </label>
+
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="zone" value="vip" class="peer sr-only">
+                                    <div class="p-4 rounded-2xl border border-amber-200 bg-amber-50/30 peer-checked:border-amber-500 peer-checked:bg-amber-500 peer-checked:text-white transition text-center space-y-1">
+                                        <i class="fa-solid fa-crown text-lg"></i>
+                                        <p class="font-bold text-sm">VIP Kabina</p>
+                                        <p class="text-xs opacity-80">Maxsus va sokin uchrashuvlar</p>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- 5-qator: Qo'shimcha izoh -->
+                        <div>
+                            <label for="notes" class="block text-sm font-semibold text-gray-700 mb-2">
+                                Qo'shimcha istaklar (ixtiyoriy)
+                            </label>
+                            <textarea id="notes" name="notes" rows="3" placeholder="Masalan: Tug'ilgan kun uchun stol bezagi, bolalar o'rindig'i yoki deraza yonidagi stol..."
+                                class="w-full p-4 bg-amber-50/40 border border-amber-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white transition"></textarea>
+                        </div>
+
+                        <!-- Yuborish tugmasi -->
+                        <div class="pt-2">
+                            <button type="submit" class="w-full bg-amber-500 hover:bg-amber-600 text-white font-bold py-4 px-8 rounded-full shadow-lg hover:shadow-xl transition duration-300 flex items-center justify-center space-x-2 text-lg">
+                                <i class="fa-solid fa-calendar-check"></i>
+                                <span>Stolni Band Qilish</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- O'NG TOMON: FILIALLAR ISH VAQTI VA ESLATMA -->
+                <div class="space-y-6">
+                    <div class="bg-gray-900 text-white rounded-3xl p-8 shadow-md space-y-6 relative overflow-hidden">
+                        <div class="absolute -right-6 -top-6 w-28 h-28 bg-amber-500/20 rounded-full blur-xl"></div>
+                        
+                        <div>
+                            <span class="text-amber-400 font-semibold uppercase tracking-wider text-xs">Filiallarimiz</span>
+                            <h3 class="text-2xl font-bold mt-1">Ish Vaqti & Aloqa</h3>
+                        </div>
+
+                        <ul class="space-y-4 text-sm text-gray-300">
+                            {% for b in branches %}
+                            <li class="border-b border-gray-800 pb-3 space-y-1">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-white font-semibold">{{ b.name }}</span>
+                                    {% if b.is_24_7 %}
+                                        <span class="px-2.5 py-0.5 bg-amber-500 text-white text-xs font-bold rounded-full">24/7</span>
+                                    {% else %}
+                                        <span class="text-amber-400 text-xs font-semibold">{{ b.get_ish_vaqti }}</span>
+                                    {% endif %}
+                                </div>
+                                <p class="text-xs text-gray-400">{{ b.address }} • {{ b.phone }}</p>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+
+                    <div class="bg-white rounded-3xl p-7 border border-amber-100 shadow-sm space-y-4">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 bg-amber-100 text-amber-600 rounded-xl flex items-center justify-center text-lg">
+                                <i class="fa-solid fa-circle-info"></i>
+                            </div>
+                            <h3 class="text-lg font-bold text-gray-900">Eslatma</h3>
+                        </div>
+                        <ul class="space-y-3 text-sm text-gray-600">
+                            <li class="flex items-start space-x-2.5">
+                                <i class="fa-solid fa-check text-amber-500 mt-1"></i>
+                                <span>Band qilingan stol belgilangan vaqtdan boshlab <strong>20 daqiqa</strong> davomida saqlab turiladi.</span>
+                            </li>
+                            <li class="flex items-start space-x-2.5">
+                                <i class="fa-solid fa-check text-amber-500 mt-1"></i>
+                                <span>10 kishidan ortiq guruhlar uchun oldindan menyu buyurtma qilish tavsiya etiladi.</span>
+                            </li>
+                            <li class="flex items-start space-x-2.5">
+                                <i class="fa-solid fa-check text-amber-500 mt-1"></i>
+                                <span>Stol band qilish xizmati mutlaqo <strong>bepul</strong>.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. FOOTER -->
+    <footer id="contact" class="bg-gray-900 text-gray-400 py-12 border-t border-gray-800 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4 text-sm">
+            <p class="text-white font-bold tracking-widest text-lg">GOURMET OASIS</p>
+            <p>&copy; 2026 Gourmet Oasis. Barcha huquqlar himoyalangan.</p>
+        </div>
+    </footer>
+
+    <script>
+        const dateInput = document.getElementById('date');
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.setAttribute('min', today);
+        dateInput.value = today;
+    </script>
+
+</body>
+</html>

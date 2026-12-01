@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gourmet Oasis - Bizning Menyu</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-amber-50 text-gray-800 font-sans">
+
+    <!-- 1. NAVIGATSIYA PANELI -->
+    {% include 'partials/navbar.html' %}
+
+    <!-- 2. BANNER -->
+    <section class="relative bg-gray-900 text-white py-10 flex items-center justify-center text-center">
+        <div class="absolute inset-0 z-0 opacity-30 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1920&q=80');"></div>
+        <div class="relative z-10 max-w-4xl mx-auto px-4 space-y-1.5">
+            <span class="text-amber-400 font-semibold tracking-widest uppercase text-xs">Eksklyuziv Taomnoma</span>
+            <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-amber-500">Gourmet Oasis Menyusi</h1>
+        </div>
+    </section>
+
+    <!-- 3. ASOSIY QISM: CHAPDA MENYU, O'NGDA YANDEX EATS USLUBIDAGI SAVATCHA -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="flex flex-col lg:flex-row gap-8 items-start">
+
+            <!-- CHAP TOMON: KATEGORIYALAR VA TAOMLAR (70% kenglik) -->
+            <div class="w-full lg:w-[68%] space-y-10">
+
+                <!-- Sticky kategoriyalar paneli -->
+                <div class="sticky top-20 z-30 bg-amber-50/95 backdrop-blur-md py-3 border-b border-amber-200/70">
+                    <div class="flex overflow-x-auto gap-2.5 no-scrollbar">
+                        {% for i in categories %}
+                            <a href="#{{ i.slug }}" class="bg-white hover:bg-amber-500 hover:text-white text-amber-950 border border-amber-200 px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap shadow-xs transition">
+                                {{ i.name }}
+                            </a>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Kategoriyalar bo'yicha taomlar -->
+                {% for ctg in categories %}
+                {% if ctg.ovqatlar.all %}
+                <section id="{{ ctg.slug }}" class="scroll-mt-36">
+                    <div class="border-b-2 border-amber-500/20 pb-3 mb-6 flex items-center space-x-3">
+                        <i class="fa-solid fa-utensils text-amber-600 text-xl"></i>
+                        <h2 class="text-2xl font-extrabold text-gray-900 tracking-wide uppercase">{{ ctg.name }}</h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+                        {% for ovqat in ctg.ovqatlar.all %}
+                        <div class="bg-white rounded-2xl overflow-hidden border border-amber-100 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                            <div class="relative">
+                                <img class="h-40 w-full object-cover" src="{{ ovqat.image.url }}" alt="{{ ovqat.name }}">
+                                {% if ovqat.discount %}
+                                <span class="absolute top-2.5 left-2.5 bg-green-600 text-white text-xs font-bold px-2.5 py-1 rounded-full shadow">
+                                    -{{ ovqat.discount }}%
+                                </span>
+                                {% endif %}
+                            </div>
+
+                            <div class="p-4 space-y-1.5 flex-grow">
+                                <h3 class="font-bold text-gray-900 text-base">{{ ovqat.name }}</h3>
+                                <p class="text-xs text-gray-500 line-clamp-2">{{ ovqat.info }}</p>
+                            </div>
+
+                            <div class="p-4 pt-2 flex justify-between items-center border-t border-amber-50">
+                                {% if ovqat.discount %}
+                                <div>
+                                    <del class="text-red-500 font-semibold text-xs block">{{ ovqat.price }} so'm</del>
+                                    <span class="text-green-600 font-extrabold text-sm">{{ ovqat.get_price }} so'm</span>
+                                </div>
+                                {% else %}
+                                <span class="text-amber-600 font-extrabold text-sm">{{ ovqat.get_price }} so'm</span>
+                                {% endif %}
+
+                                <!-- + yoki - [soni] + tugmasi -->
+                                <div id="cart-control-{{ ovqat.id }}" class="menu-cart-control">
+                                    {% for item_id, item_qty in savat_items.items %}
+                                        {% if item_id == ovqat.id %}
+                                            <div class="flex items-center bg-amber-500 text-white rounded-full shadow-sm overflow-hidden">
+                                                <button type="button" onclick="updateCart({{ ovqat.id }}, 'minus')" class="px-3 py-1.5 hover:bg-amber-600 transition font-bold text-sm">
+                                                    <i class="fa-solid fa-minus text-xs"></i>
+                                                </button>
+                                                <span class="px-2 font-bold text-sm select-none">{{ item_qty }}</span>
+                                                <button type="button" onclick="updateCart({{ ovqat.id }}, 'plus')" class="px-3 py-1.5 hover:bg-amber-600 transition font-bold text-sm">
+                                                    <i class="fa-solid fa-plus text-xs"></i>
+                                                </button>
+                                            </div>
+                                        {% endif %}
+                                    {% endfor %}
+
+                                    {% if ovqat.id not in savat_items %}
+                                        <button type="button" onclick="updateCart({{ ovqat.id }}, 'plus')" class="bg-amber-500 hover:bg-amber-600 text-white w-9 h-9 rounded-full flex items-center justify-center shadow-sm transition">
+                                            <i class="fa-solid fa-plus text-xs"></i>
+                                        </button>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </section>
+                {% endif %}
+                {% endfor %}
+
+            </div>
+
+            <!-- O'NG TOMON: YANDEX EATS USLUBIDAGI STICKY SAVATCHA (32% kenglik) -->
+            <aside class="w-full lg:w-[32%] lg:sticky lg:top-24">
+                <div class="bg-white rounded-3xl border border-amber-100 shadow-md overflow-hidden flex flex-col max-h-[calc(100vh-7rem)]">
+                    
+                    <!-- Savatcha sarlavhasi -->
+                    <div class="p-5 border-b border-amber-100 flex items-center justify-between bg-amber-50/40">
+                        <div class="flex items-center space-x-2">
+                            <i class="fa-solid fa-basket-shopping text-amber-600 text-lg"></i>
+                            <h2 class="text-lg font-extrabold text-gray-900">Savatcha</h2>
+                        </div>
+                        <button type="button" id="clear-mini-cart-btn" onclick="clearMiniCart()" 
+                            class="text-xs text-gray-400 hover:text-red-500 font-semibold transition {% if not savat_list %}hidden{% endif %}">
+                            <i class="fa-solid fa-trash-can mr-1"></i>Tozalash
+                        </button>
+                    </div>
+
+                    <!-- Savatcha ichidagi taomlar ro'yxati -->
+                    <div id="mini-cart-body" class="p-5 overflow-y-auto flex-grow space-y-4">
+                        {% if savat_list %}
+                            {% for item in savat_list %}
+                            <div class="flex items-center justify-between gap-3 pb-3 border-b border-gray-100 last:border-b-0 last:pb-0">
+                                <img src="{{ item.ovqat.image.url }}" alt="{{ item.ovqat.name }}" class="w-14 h-14 rounded-xl object-cover flex-shrink-0 border border-amber-100">
+                                <div class="flex-grow min-w-0">
+                                    <h4 class="text-sm font-bold text-gray-900 truncate">{{ item.ovqat.name }}</h4>
+                                    <p class="text-xs font-extrabold text-amber-600 mt-0.5">{{ item.get_total_price }} so'm</p>
+                                </div>
+                                <div class="flex items-center bg-amber-50 border border-amber-200 rounded-full overflow-hidden flex-shrink-0">
+                                    <button type="button" onclick="updateCart({{ item.ovqat.id }}, 'minus')" class="px-2.5 py-1 text-amber-800 hover:bg-amber-200 transition text-xs font-bold">
+                                        <i class="fa-solid fa-minus"></i>
+                                    </button>
+                                    <span class="px-2 text-xs font-extrabold text-gray-900">{{ item.quantity }}</span>
+                                    <button type="button" onclick="updateCart({{ item.ovqat.id }}, 'plus')" class="px-2.5 py-1 text-amber-800 hover:bg-amber-200 transition text-xs font-bold">
+                                        <i class="fa-solid fa-plus"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        {% else %}
+                            <!-- Bo'sh savatcha ko'rinishi (Yandex Eats uslubida) -->
+                            <div class="py-12 text-center space-y-3">
+                                <div class="w-20 h-20 bg-amber-100/70 text-amber-500 rounded-full flex items-center justify-center mx-auto text-3xl">
+                                    <i class="fa-solid fa-bag-shopping"></i>
+                                </div>
+                                <h3 class="text-base font-bold text-gray-900">Savatchangiz hozircha bo'sh</h3>
+                                <p class="text-xs text-gray-500 max-w-[220px] mx-auto">
+                                    Menyudan o'zingizga yoqqan mazali taomlarni tanlang va buyurtma bering!
+                                </p>
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Savatcha pastki qismi: Jami narx va Rasmiylashtirish tugmasi -->
+                    <div id="mini-cart-footer" class="p-5 border-t border-amber-100 bg-amber-50/40 space-y-4 {% if not savat_list %}hidden{% endif %}">
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm font-medium text-gray-600">Jami summa:</span>
+                            <span id="mini-cart-total" class="text-lg font-extrabold text-gray-900">{{ abs_total }} so'm</span>
+                        </div>
+
+                        <a href="{% url 'cart' %}" class="w-full bg-amber-500 hover:bg-amber-600 text-white font-bold py-3.5 px-6 rounded-2xl shadow-md hover:shadow-lg transition flex items-center justify-between">
+                            <span>Rasmiylashtirish</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+
+                </div>
+            </aside>
+
+        </div>
+    </div>
+
+    <!-- 4. FOOTER -->
+    <footer id="contact" class="bg-gray-900 text-gray-400 py-12 border-t border-gray-800 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4 text-sm">
+            <p class="text-white font-bold tracking-widest text-lg">GOURMET OASIS</p>
+            <p>&copy; 2026 Gourmet Oasis. Barcha huquqlar himoyalangan.</p>
+        </div>
+    </footer>
+
+    <!-- JONLI SAVATCHA VA MENYU JAVASCRIPT KODI -->
+    <script>
+    function formatPrice(num) {
+        return Number(num).toLocaleString('en-US');
+    }
+
+    function renderMiniCart(data) {
+        const body = document.getElementById('mini-cart-body');
+        const footer = document.getElementById('mini-cart-footer');
+        const totalEl = document.getElementById('mini-cart-total');
+        const clearBtn = document.getElementById('clear-mini-cart-btn');
+        const badge = document.getElementById('savat-badge');
+
+        // 1. Navbar'dagi savat sonini yangilaymiz
+        if (badge) {
+            badge.textContent = data.savat_count;
+        }
+
+        // 2. Agar savat bo'sh bo'lsa
+        if (!data.items || data.items.length === 0) {
+            body.innerHTML = `
+                <div class="py-12 text-center space-y-3">
+                    <div class="w-20 h-20 bg-amber-100/70 text-amber-500 rounded-full flex items-center justify-center mx-auto text-3xl">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                    </div>
+                    <h3 class="text-base font-bold text-gray-900">Savatchangiz hozircha bo'sh</h3>
+                    <p class="text-xs text-gray-500 max-w-[220px] mx-auto">
+                        Menyudan o'zingizga yoqqan mazali taomlarni tanlang va buyurtma bering!
+                    </p>
+                </div>
+            `;
+            footer.classList.add('hidden');
+            clearBtn.classList.add('hidden');
+            return;
+        }
+
+        // 3. Savatda mahsulotlar bo'lsa, ro'yxatni chizamiz
+        let html = '';
+        data.items.forEach(item => {
+            html += `
+                <div class="flex items-center justify-between gap-3 pb-3 border-b border-gray-100 last:border-b-0 last:pb-0">
+                    <img src="${item.image}" alt="${item.name}" class="w-14 h-14 rounded-xl object-cover flex-shrink-0 border border-amber-100">
+                    <div class="flex-grow min-w-0">
+                        <h4 class="text-sm font-bold text-gray-900 truncate">${item.name}</h4>
+                        <p class="text-xs font-extrabold text-amber-600 mt-0.5">${formatPrice(item.total_price)} so'm</p>
+                    </div>
+                    <div class="flex items-center bg-amber-50 border border-amber-200 rounded-full overflow-hidden flex-shrink-0">
+                        <button type="button" onclick="updateCart(${item.ovqat_id}, 'minus')" class="px-2.5 py-1 text-amber-800 hover:bg-amber-200 transition text-xs font-bold">
+                            <i class="fa-solid fa-minus"></i>
+                        </button>
+                        <span class="px-2 text-xs font-extrabold text-gray-900">${item.quantity}</span>
+                        <button type="button" onclick="updateCart(${item.ovqat_id}, 'plus')" class="px-2.5 py-1 text-amber-800 hover:bg-amber-200 transition text-xs font-bold">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+        });
+
+        body.innerHTML = html;
+        totalEl.textContent = `${formatPrice(data.abs_total)} so'm`;
+        footer.classList.remove('hidden');
+        clearBtn.classList.remove('hidden');
+    }
+
+    function updateMenuCardButton(ovqatId, quantity) {
+        const container = document.getElementById(`cart-control-${ovqatId}`);
+        if (!container) return;
+
+        if (quantity > 0) {
+            container.innerHTML = `
+                <div class="flex items-center bg-amber-500 text-white rounded-full shadow-sm overflow-hidden">
+                    <button type="button" onclick="updateCart(${ovqatId}, 'minus')" class="px-3 py-1.5 hover:bg-amber-600 transition font-bold text-sm">
+                        <i class="fa-solid fa-minus text-xs"></i>
+                    </button>
+                    <span class="px-2 font-bold text-sm select-none">${quantity}</span>
+                    <button type="button" onclick="updateCart(${ovqatId}, 'plus')" class="px-3 py-1.5 hover:bg-amber-600 transition font-bold text-sm">
+                        <i class="fa-solid fa-plus text-xs"></i>
+                    </button>
+                </div>
+            `;
+        } else {
+            container.innerHTML = `
+                <button type="button" onclick="updateCart(${ovqatId}, 'plus')" class="bg-amber-500 hover:bg-amber-600 text-white w-9 h-9 rounded-full flex items-center justify-center shadow-sm transition">
+                    <i class="fa-solid fa-plus text-xs"></i>
+                </button>
+            `;
+        }
+    }
+
+    function updateCart(ovqatId, action) {
+        const url = action === 'plus'
+            ? `/add/savat/${ovqatId}/`
+            : `/remove/savat/${ovqatId}/?by=ovqat`;
+
+        fetch(url, {
+            method: 'GET',
+            headers: { 'X-Requested-With': 'XMLHttpRequest' }
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.status === 'ok') {
+                updateMenuCardButton(data.ovqat_id, data.quantity);
+                renderMiniCart(data);
+            }
+        })
+        .catch(err => console.error('Xatolik:', err));
+    }
+
+    function clearMiniCart() {
+        fetch('/clear/savat', {
+            method: 'GET',
+            headers: { 'X-Requested-With': 'XMLHttpRequest' }
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.status === 'ok') {
+                // Menyudagi barcha tugmalarni "+" holatiga qaytaramiz
+                document.querySelectorAll('.menu-cart-control').forEach(el => {
+                    const id = el.id.replace('cart-control-', '');
+                    updateMenuCardButton(id, 0);
+                });
+                renderMiniCart(data);
+            }
+        })
+        .catch(err => console.error('Xatolik:', err));
+    }
+    </script>
+
+</body>
+</html>

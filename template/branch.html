@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gourmet Oasis - Filiallarimiz</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-amber-50 text-gray-800 font-sans flex flex-col min-h-screen">
+
+    <!-- 1. NAVIGATSIYA PANELI -->
+    {% include 'partials/navbar.html' %}
+
+    <!-- 2. HERO SARLAVHA -->
+    <section class="relative bg-gray-950 text-white py-20 flex items-center justify-center text-center overflow-hidden">
+        <div class="absolute inset-0 z-0 opacity-35 bg-cover bg-center scale-105" style="background-image: url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1920&q=80');"></div>
+        <div class="absolute inset-0 z-0 bg-gradient-to-b from-gray-950/75 via-gray-950/60 to-gray-950"></div>
+
+        <div class="relative z-10 max-w-3xl mx-auto px-4 space-y-4">
+            <div class="inline-flex items-center gap-2 bg-amber-500/15 border border-amber-400/30 text-amber-300 px-4 py-1.5 rounded-full text-xs font-semibold tracking-widest uppercase">
+                <i class="fa-solid fa-location-dot text-amber-400"></i>
+                <span>Bizning Manzillar</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
+                Bizning <span class="text-amber-500">Filiallarimiz</span>
+            </h1>
+
+            <p class="text-sm sm:text-base text-gray-300 max-w-2xl mx-auto leading-relaxed">
+                Sizga yaqin va qulay joylashgan shahrimiz bo'ylab barcha filiallarimizda yuqori sifatli xizmat ko'rsatishdan mamnunmiz.
+            </p>
+        </div>
+    </section>
+
+    <!-- 3. FILIALLAR RO'YXATI -->
+    <section class="py-16 sm:py-20 flex-grow">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+
+            <!-- Bo'lim sarlavhasi -->
+            <div class="text-center max-w-2xl mx-auto space-y-2">
+                <span class="text-amber-600 font-semibold tracking-widest uppercase text-xs">Tashrif Buyuring</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900">O'zingizga Yaqin Filialni Tanlang</h2>
+                <p class="text-sm text-gray-500">Har bir filialimizda shinam muhit, mazali taomlar va samimiy jamoa sizni kutmoqda</p>
+            </div>
+
+            <!-- Filiallar kartochkalari -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                {% if branches %}
+                    {% for i in branches %}
+                    <div class="group bg-white rounded-3xl border border-amber-100 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5 overflow-hidden flex flex-col justify-between">
+                        <div>
+                            <!-- Yuqori rasm va nishonlar -->
+                            <div class="relative h-56 overflow-hidden bg-gray-900">
+                                <img src="{% cycle 'https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?auto=format&fit=crop&w=800&q=80' 'https://images.unsplash.com/photo-1559329007-40df8a9345d8?auto=format&fit=crop&w=800&q=80' 'https://images.unsplash.com/photo-1537047902294-62a40c20a6ae?auto=format&fit=crop&w=800&q=80' %}"
+                                     alt="{{ i.name }}"
+                                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                <div class="absolute inset-0 bg-gradient-to-t from-gray-950/70 via-transparent to-transparent"></div>
+
+                                <!-- Chap yuqori ikonka -->
+                                <div class="absolute top-4 left-4 w-11 h-11 rounded-2xl bg-amber-500 text-white flex items-center justify-center text-lg shadow-lg">
+                                    <i class="{{ i.icon|default:'fa-solid fa-store' }}"></i>
+                                </div>
+
+                                <!-- O'ng yuqori ish vaqti nishoni -->
+                                {% if i.is_24_7 %}
+                                <span class="absolute top-4 right-4 bg-amber-500 text-white text-xs font-extrabold px-3.5 py-1.5 rounded-full shadow">
+                                    <i class="fa-solid fa-moon mr-1"></i> 24/7 Ochiq
+                                </span>
+                                {% else %}
+                                <span class="absolute top-4 right-4 bg-green-600 text-white text-xs font-extrabold px-3.5 py-1.5 rounded-full shadow">
+                                    {{ i.get_ish_vaqti }}
+                                </span>
+                                {% endif %}
+                            </div>
+
+                            <!-- Filial ma'lumotlari -->
+                            <div class="p-6 space-y-4">
+                                <h3 class="text-2xl font-extrabold text-gray-900 group-hover:text-amber-600 transition">
+                                    {{ i.name }}
+                                </h3>
+
+                                <div class="space-y-3 text-gray-600 text-sm">
+                                    <div class="flex items-start gap-3">
+                                        <span class="w-8 h-8 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                            <i class="fa-solid fa-location-dot"></i>
+                                        </span>
+                                        <span class="leading-relaxed">{{ i.address }}</span>
+                                    </div>
+
+                                    <div class="flex items-center gap-3">
+                                        <span class="w-8 h-8 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center flex-shrink-0">
+                                            <i class="fa-solid fa-clock"></i>
+                                        </span>
+                                        <span>
+                                            {% if i.is_24_7 %}
+                                                Tun-u kun (24 soat)
+                                            {% else %}
+                                                {{ i.get_ish_vaqti }}
+                                            {% endif %}
+                                        </span>
+                                    </div>
+
+                                    <div class="flex items-center gap-3">
+                                        <span class="w-8 h-8 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center flex-shrink-0">
+                                            <i class="fa-solid fa-phone"></i>
+                                        </span>
+                                        <a href="tel:{{ i.phone }}" class="font-semibold text-gray-800 hover:text-amber-600 transition">
+                                            {{ i.phone }}
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pastki tugmalar -->
+                        <div class="p-6 pt-0 grid grid-cols-2 gap-3">
+                            <a href="{% url 'reservation' %}"
+                               class="inline-flex justify-center items-center gap-1.5 bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs py-3 px-3 rounded-xl shadow-sm transition duration-300">
+                                <i class="fa-regular fa-calendar-check"></i>
+                                <span>Stol band qilish</span>
+                            </a>
+
+                            <a href="https://www.google.com/maps/search/?api=1&query={{ i.address|urlencode }}" target="_blank"
+                               class="inline-flex justify-center items-center gap-1.5 bg-gray-900 hover:bg-gray-800 text-white font-bold text-xs py-3 px-3 rounded-xl transition duration-300">
+                                <i class="fa-solid fa-map-location-dot text-amber-400"></i>
+                                <span>Xaritada</span>
+                            </a>
+                        </div>
+                    </div>
+                    {% endfor %}
+
+                {% else %}
+                    <!-- Agar bazada filial bo'lmasa ko'rinadigan namunaviy filiallar -->
+                    <div class="group bg-white rounded-3xl border border-amber-100 shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1.5 overflow-hidden flex flex-col justify-between">
+                        <div>
+                            <div class="relative h-56 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?auto=format&fit=crop&w=800&q=80" alt="Markaziy filial" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                <span class="absolute top-4 right-4 bg-amber-500 text-white font-extrabold text-xs px-3.5 py-1.5 rounded-full shadow">Markaziy</span>
+                            </div>
+                            <div class="p-6 space-y-4">
+                                <h3 class="text-2xl font-extrabold text-gray-900">Gourmet Central</h3>
+                                <div class="space-y-3 text-gray-600 text-sm">
+                                    <p class="flex items-start gap-3"><i class="fa-solid fa-location-dot text-amber-500 mt-1"></i><span>Toshkent sh., Yunusobod tumani, Amir Temur ko'chasi 45-uy</span></p>
+                                    <p class="flex items-center gap-3"><i class="fa-solid fa-clock text-amber-500"></i><span>Har kuni: 10:00 — 23:00</span></p>
+                                    <p class="flex items-center gap-3"><i class="fa-solid fa-phone text-amber-500"></i><span>+998 (71) 123-45-67</span></p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-6 pt-0 grid grid-cols-2 gap-3">
+                            <a href="{% url 'reservation' %}" class="inline-flex justify-center items-center gap-1.5 bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs py-3 rounded-xl transition">
+                                <i class="fa-regular fa-calendar-check"></i><span>Stol band qilish</span>
+                            </a>
+                            <a href="https://maps.google.com" target="_blank" class="inline-flex justify-center items-center gap-1.5 bg-gray-900 hover:bg-gray-800 text-white font-bold text-xs py-3 rounded-xl transition">
+                                <i class="fa-solid fa-map-location-dot text-amber-400"></i><span>Xaritada</span>
+                            </a>
+                        </div>
+                    </div>
+                {% endif %}
+
+            </div>
+
+            <!-- BARCHA FILIALLARDAGI QULAYLIKLAR -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4">
+                <div class="bg-white rounded-3xl p-7 border border-amber-100 shadow-sm flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl flex-shrink-0">
+                        <i class="fa-solid fa-square-parking"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-extrabold text-gray-900 text-base">Bepul Avtoturargoh</h3>
+                        <p class="text-xs text-gray-600 mt-1 leading-relaxed">Barcha filiallarimiz oldida mehmonlarimiz uchun qulay va xavfsiz avtoturargoh mavjud.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-3xl p-7 border border-amber-100 shadow-sm flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl flex-shrink-0">
+                        <i class="fa-solid fa-people-roof"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-extrabold text-gray-900 text-base">Oilaviy va VIP Zallar</h3>
+                        <p class="text-xs text-gray-600 mt-1 leading-relaxed">Oilaviy davralar, tug'ilgan kunlar va biznes uchrashuvlar uchun alohida shinam xonalar.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-3xl p-7 border border-amber-100 shadow-sm flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl flex-shrink-0">
+                        <i class="fa-solid fa-wifi"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-extrabold text-gray-900 text-base">Yuqori Tezlikdagi Wi-Fi</h3>
+                        <p class="text-xs text-gray-600 mt-1 leading-relaxed">Har bir filialimizda mehmonlar uchun bepul va tezkor Wi-Fi tarmog'i yo'lga qo'yilgan.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HARAKATGA UNDOVCHI BANNER -->
+            <div class="relative bg-gray-900 rounded-3xl p-8 sm:p-12 overflow-hidden flex flex-col lg:flex-row items-center justify-between gap-6 shadow-xl">
+                <div class="absolute inset-0 opacity-20 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1600&q=80');"></div>
+                <div class="relative z-10 text-center lg:text-left space-y-2 text-white max-w-xl">
+                    <span class="text-amber-400 text-xs font-bold uppercase tracking-widest">Oldindan Band Qiling</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold">O'zingizga yoqqan filialdan joy band qiling!</h2>
+                    <p class="text-sm text-gray-300">Navbat kutmasdan qulay vaqtda tashrif buyurish uchun online stol band qilishdan foydalaning.</p>
+                </div>
+                <div class="relative z-10 flex flex-wrap gap-4 justify-center">
+                    <a href="{% url 'reservation' %}" class="bg-amber-500 hover:bg-amber-600 text-white font-bold px-7 py-3.5 rounded-full shadow-md transition">
+                        Stol band qilish
+                    </a>
+                    <a href="{% url 'menu' %}" class="bg-white/10 hover:bg-white hover:text-gray-900 text-white border border-white/25 font-bold px-7 py-3.5 rounded-full transition">
+                        Menyuni ko'rish
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 4. FOOTER -->
+    <footer id="contact" class="bg-gray-950 text-gray-400 pt-14 pb-10 border-t border-gray-800 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-gray-800">
+                <div class="space-y-3">
+                    <a href="{% url 'home' %}" class="text-2xl font-extrabold text-amber-500 tracking-wider">GOURMET OASIS</a>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        Sharqona mehmondo'stlik va zamonaviy oshpazlik san'ati uyg'unlashgan premium restoranlar tarmog'i.
+                    </p>
+                </div>
+
+                <div class="space-y-3">
+                    <h4 class="text-white font-bold uppercase text-xs tracking-widest">Tezkor Havolalar</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="{% url 'menu' %}" class="hover:text-amber-400 transition">Menyu va Yetkazib berish</a></li>
+                        <li><a href="{% url 'reservation' %}" class="hover:text-amber-400 transition">Stol band qilish</a></li>
+                        <li><a href="{% url 'branch' %}" class="hover:text-amber-400 transition">Filiallarimiz</a></li>
+                        <li><a href="{% url 'about_us' %}" class="hover:text-amber-400 transition">Biz haqimizda</a></li>
+                    </ul>
+                </div>
+
+                <div class="space-y-3">
+                    <h4 class="text-white font-bold uppercase text-xs tracking-widest">Aloqa va Savatcha</h4>
+                    <p class="text-sm"><i class="fa-solid fa-clock text-amber-500 mr-2"></i> Har kuni: 09:00 – 23:00 (24/7 filiallar mavjud)</p>
+                    <div class="pt-2 flex items-center gap-3">
+                        <a href="{% url 'cart' %}" class="bg-amber-500/15 hover:bg-amber-500 text-amber-400 hover:text-white px-4 py-2 rounded-full text-xs font-bold transition">
+                            <i class="fa-solid fa-basket-shopping mr-1.5"></i> Savatchaga o'tish
+                        </a>
+                        <a href="{% url 'contact' %}" class="bg-white/10 hover:bg-white/20 text-white px-4 py-2 rounded-full text-xs font-bold transition">
+                            Bog'lanish
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-8 text-center text-xs text-gray-500">
+                <p>&copy; 2026 Gourmet Oasis. Barcha huquqlar himoyalangan.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

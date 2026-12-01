@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+
+    {% load static %}
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gourmet Oasis - Yangi Filial Qo'shish</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Alohida CSS fayl -->
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+
+    <!-- 1. NAVIGATSIYA PANELI -->
+    {% include 'partials/navbar.html' %}
+
+    <!-- 2. FORMA QISMI -->
+    <main class="main-content">
+        <div class="form-card">
+
+            <!-- Sarlavha -->
+            <div class="form-header">
+                <div class="header-icon">
+                    <i class="fa-solid fa-hotel"></i>
+                </div>
+                <h1>Yangi Filial Qo'shish</h1>
+                {% if success %}
+                    <p style="color: green;"> {{ success }} </p>
+                {% elif error %}
+                    <div style="color: red;"> {{ error }} </div>
+                {% else %}
+                    <p>Tizimga yangi restoran filialining ma'lumotlarini kiriting</p>
+                {% endif %}
+            </div>
+
+            <!-- Forma -->
+            <form method="POST" class="branch-form">
+                {% csrf_token %}
+
+                <!-- Iconcasining nomi (CharField) -->
+                <div class="form-group">
+                    <label for="icon">Ikonka nomi <span class="hint">(masalan: fa-solid fa-hotel)</span></label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">
+                            <i class="fa-solid fa-icons"></i>
+                        </span>
+                        <input type="text" id="icon" name="icon" value="fa-solid fa-hotel" required>
+                    </div>
+                </div>
+
+                <!-- Nomi (CharField) -->
+                <div class="form-group">
+                    <label for="name">Filial nomi</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">
+                            <i class="fa-solid fa-signature"></i>
+                        </span>
+                        <input type="text" id="name" name="name" placeholder="Markaziy Filial" required>
+                    </div>
+                </div>
+
+                <!-- Manzil (CharField) -->
+                <div class="form-group">
+                    <label for="address">Manzil</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </span>
+                        <input type="text" id="address" name="address" placeholder="Toshkent sh., Amir Temur ko'chasi, 12-uy" required>
+                    </div>
+                </div>
+
+                <!-- Telefon raqam (CharField) -->
+                <div class="form-group">
+                    <label for="phone">Telefon raqam</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">
+                            <i class="fa-solid fa-phone"></i>
+                        </span>
+                        <input type="text" id="phone" name="phone" placeholder="+998 (71) 123-45-67" required>
+                    </div>
+                </div>
+
+                <!-- Ish vaqtlari Row -->
+                <div class="form-row">
+                    <!-- start_time -->
+                    <div class="form-group">
+                        <label for="start_time">Ochilish vaqti</label>
+                        <input type="time" id="start_time" name="start_time" value="09:00" required>
+                    </div>
+                    <!-- end_time -->
+                    <div class="form-group">
+                        <label for="end_time">Yopilish vaqti</label>
+                        <input type="time" id="end_time" name="end_time" value="22:00" required>
+                    </div>
+                </div>
+
+                <!-- 24/7 Checkbox (BooleanField) -->
+                <div class="checkbox-group">
+                    <input type="checkbox" id="is_24_7" name="is_24_7">
+                    <label for="is_24_7">24/7 ishlaydimi? (Tun-u kun)</label>
+                </div>
+
+                <!-- Saqlash tugmasi -->
+                <div class="form-actions">
+                    <button type="submit" class="submit-btn">Filialni Qo'shish</button>
+                </div>
+
+            </form>
+        </div>
+    </main>
+
+    <!-- 3. FOOTER -->
+    <footer class="footer">
+        <div class="footer-container">
+            <p class="footer-logo">GOURMET OASIS</p>
+            <p>&copy; 2026 Gourmet Oasis. Barcha huquqlar himoyalangan.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

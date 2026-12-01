@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gourmet Oasis - Biz Haqimizda</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-amber-50 text-gray-800 font-sans">
+
+    <!-- 1. NAVIGATSIYA PANELI -->
+    {% include 'partials/navbar.html' %}
+
+    <!-- 2. HERO SARLAVHA -->
+    <section class="relative bg-gray-950 text-white py-20 flex items-center justify-center text-center overflow-hidden">
+        <div class="absolute inset-0 z-0 opacity-35 bg-cover bg-center scale-105" style="background-image: url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1920&q=80');"></div>
+        <div class="absolute inset-0 z-0 bg-gradient-to-b from-gray-950/70 via-gray-950/60 to-gray-950"></div>
+
+        <div class="relative z-10 max-w-3xl mx-auto px-4 space-y-4">
+            <div class="inline-flex items-center gap-2 bg-amber-500/15 border border-amber-400/30 text-amber-300 px-4 py-1.5 rounded-full text-xs font-semibold tracking-widest uppercase">
+                <i class="fa-solid fa-award text-amber-400"></i>
+                <span>Bizning Tariximiz va Qadriyatlarimiz</span>
+            </div>
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white">
+                Gourmet Oasis <span class="text-amber-500">Haqida</span>
+            </h1>
+            <p class="text-sm sm:text-base text-gray-300 max-w-xl mx-auto leading-relaxed">
+                2018-yildan buyon har bir mehmonimizga unutilmas ta'm va samimiy mehmondo'stlik ulashib kelmoqdamiz.
+            </p>
+        </div>
+    </section>
+
+    <!-- 3. ASOSIY KONTENT -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 space-y-24">
+
+        <!-- TARIXIMIZ BO'LIMI -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-6 space-y-6">
+                <div class="inline-flex items-center space-x-2 bg-amber-100/80 text-amber-800 px-3.5 py-1.5 rounded-full font-bold uppercase tracking-wider text-xs">
+                    <i class="fa-solid fa-utensils text-amber-600"></i>
+                    <span>Tariximiz</span>
+                </div>
+
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900 leading-tight">
+                    Har bir taomda samimiyat va yuqori mahorat
+                </h2>
+
+                <p class="text-gray-600 leading-relaxed">
+                    Gourmet Oasis 2018-yilda shinam muhitda betakror ta'mlarni taqdim etish maqsadi bilan tashkil etilgan. Bizning asosiy falsafamiz — faqat yangi, saralangan mahsulotlardan foydalanish va milliy hamda Yevropa oshxonasining eng sarasini mijozlarimizga ulashishdir.
+                </p>
+
+                <p class="text-gray-600 leading-relaxed">
+                    Kichik bir kafedan boshlangan loyihamiz bugungi kunda minglab mijozlar mehrini qozongan yetakchi restoranlar tarmog'iga aylandi. Har bir mijozimiz biz uchun qadrli va biz ularga eng yaxshi xizmatni ko'rsatishga intilamiz.
+                </p>
+
+                <!-- Qadriyatlar belgisi -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                    <div class="flex items-center gap-2.5 text-sm font-semibold text-gray-800">
+                        <span class="w-6 h-6 rounded-full bg-green-100 text-green-600 flex items-center justify-center text-xs flex-shrink-0">
+                            <i class="fa-solid fa-check"></i>
+                        </span>
+                        <span>100% halol va sarxil masalliqlar</span>
+                    </div>
+                    <div class="flex items-center gap-2.5 text-sm font-semibold text-gray-800">
+                        <span class="w-6 h-6 rounded-full bg-green-100 text-green-600 flex items-center justify-center text-xs flex-shrink-0">
+                            <i class="fa-solid fa-check"></i>
+                        </span>
+                        <span>Yuqori darajadagi xizmat madaniyati</span>
+                    </div>
+                </div>
+
+                <div class="pt-3">
+                    <a href="{% url 'staff' %}" class="inline-flex items-center gap-2 bg-gray-900 hover:bg-amber-600 text-white font-bold text-sm px-6 py-3.5 rounded-full shadow-md transition duration-300">
+                        <span>Jamoamiz bilan tanishish</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- O'ng taraf: Rasm va 8+ Yil nishoni -->
+            <div class="lg:col-span-6 relative">
+                <div class="overflow-hidden rounded-3xl shadow-xl border-4 border-white">
+                    <img class="w-full object-cover h-[420px] hover:scale-105 transition-transform duration-700" src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80" alt="Restoran ichki ko'rinishi">
+                </div>
+
+                <div class="absolute -bottom-6 -left-4 sm:-left-6 bg-white p-5 sm:p-6 rounded-2xl border border-amber-100 shadow-xl flex items-center space-x-4">
+                    <div class="bg-amber-500 p-4 rounded-xl text-white shadow-md shadow-amber-500/30">
+                        <i class="fa-solid fa-award text-2xl sm:text-3xl"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-2xl font-extrabold text-gray-900">8+ Yil</h4>
+                        <p class="text-xs font-medium text-gray-500">Muvaffaqiyatli tajriba</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- STATISTIKA PANELI -->
+        <section class="relative bg-gray-900 rounded-3xl p-8 sm:p-12 shadow-xl overflow-hidden">
+            <div class="absolute inset-0 opacity-10 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1600&q=80');"></div>
+
+            <div class="relative z-10 grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+                <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-2">
+                    <div class="w-10 h-10 mx-auto rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <p class="text-3xl sm:text-4xl font-extrabold text-amber-500">50K+</p>
+                    <p class="text-xs sm:text-sm text-gray-300 font-medium">Mamnun mijozlar</p>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-2">
+                    <div class="w-10 h-10 mx-auto rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-bowl-food"></i>
+                    </div>
+                    <p class="text-3xl sm:text-4xl font-extrabold text-amber-500">45+</p>
+                    <p class="text-xs sm:text-sm text-gray-300 font-medium">Turli xil taomlar</p>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-2">
+                    <div class="w-10 h-10 mx-auto rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-kitchen-set"></i>
+                    </div>
+                    <p class="text-3xl sm:text-4xl font-extrabold text-amber-500">15+</p>
+                    <p class="text-xs sm:text-sm text-gray-300 font-medium">Professional oshpazlar</p>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-2">
+                    <div class="w-10 h-10 mx-auto rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-store"></i>
+                    </div>
+                    <p class="text-3xl sm:text-4xl font-extrabold text-amber-500">4</p>
+                    <p class="text-xs sm:text-sm text-gray-300 font-medium">Shahar bo'ylab filiallar</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- NIMA UCHUN GOURMET OASIS? -->
+        <section class="space-y-12">
+            <div class="text-center max-w-2xl mx-auto space-y-2">
+                <span class="text-amber-600 font-semibold tracking-widest uppercase text-xs">Afzalliklarimiz</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900">Nima uchun Gourmet Oasis?</h2>
+                <p class="text-sm text-gray-500">Biz sifat, ta'm va mehmondo'stlik uyg'unligini birinchi o'ringa qo'yamiz</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="group bg-white p-8 rounded-3xl border border-amber-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 space-y-4">
+                    <div class="w-14 h-14 bg-amber-100 text-amber-600 group-hover:bg-amber-500 group-hover:text-white rounded-2xl flex items-center justify-center text-2xl transition duration-300">
+                        <i class="fa-solid fa-leaf"></i>
+                    </div>
+                    <h3 class="text-xl font-extrabold text-gray-900">Tabiiy Mahsulotlar</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">Barcha masalliqlarimiz faqat ishonchli mahalliy fermerlardan har kuni yangi holatda yetkazib beriladi.</p>
+                </div>
+
+                <div class="group bg-white p-8 rounded-3xl border border-amber-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 space-y-4">
+                    <div class="w-14 h-14 bg-amber-100 text-amber-600 group-hover:bg-amber-500 group-hover:text-white rounded-2xl flex items-center justify-center text-2xl transition duration-300">
+                        <i class="fa-solid fa-fire-burner"></i>
+                    </div>
+                    <h3 class="text-xl font-extrabold text-gray-900">Mahoratli Oshpazlar</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">Taomlarimiz xalqaro tajribaga ega bo'lgan va o'z ishining ustasi hisoblangan chef-oshpazlar tomonidan tayyorlanadi.</p>
+                </div>
+
+                <div class="group bg-white p-8 rounded-3xl border border-amber-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 space-y-4">
+                    <div class="w-14 h-14 bg-amber-100 text-amber-600 group-hover:bg-amber-500 group-hover:text-white rounded-2xl flex items-center justify-center text-2xl transition duration-300">
+                        <i class="fa-solid fa-couch"></i>
+                    </div>
+                    <h3 class="text-xl font-extrabold text-gray-900">Shinam Muhit</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">Oila, do'stlar va yaqinlar bilan vaqtni maroqli o'tkazish uchun mo'ljallangan zamonaviy va shinam interyer.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- HARAKATGA UNDOVCHI BANNER -->
+        <section class="relative bg-amber-500 rounded-3xl p-8 sm:p-12 overflow-hidden flex flex-col lg:flex-row items-center justify-between gap-6 shadow-lg">
+            <div class="text-center lg:text-left space-y-2 text-white max-w-xl">
+                <h2 class="text-2xl sm:text-3xl font-extrabold">Taomlarimizni tatib ko'rishga tayyormisiz?</h2>
+                <p class="text-sm text-amber-50">Hoziroq menyumizdan buyurtma bering yoki o'zingizga qulay filialdan stol band qiling.</p>
+            </div>
+            <div class="flex flex-wrap gap-4 justify-center">
+                <a href="{% url 'menu' %}" class="bg-gray-900 hover:bg-gray-800 text-white font-bold px-7 py-3.5 rounded-full shadow-md transition">
+                    Menyuni ko'rish
+                </a>
+                <a href="{% url 'reservation' %}" class="bg-white hover:bg-amber-50 text-amber-900 font-bold px-7 py-3.5 rounded-full shadow-md transition">
+                    Stol band qilish
+                </a>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- 4. FOOTER -->
+    <footer id="contact" class="bg-gray-950 text-gray-400 pt-14 pb-10 border-t border-gray-800 mt-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-gray-800">
+                <div class="space-y-3">
+                    <a href="{% url 'home' %}" class="text-2xl font-extrabold text-amber-500 tracking-wider">GOURMET OASIS</a>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        Sharqona mehmondo'stlik va zamonaviy oshpazlik san'ati uyg'unlashgan premium restoranlar tarmog'i.
+                    </p>
+                </div>
+
+                <div class="space-y-3">
+                    <h4 class="text-white font-bold uppercase text-xs tracking-widest">Tezkor Havolalar</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="{% url 'menu' %}" class="hover:text-amber-400 transition">Menyu va Yetkazib berish</a></li>
+                        <li><a href="{% url 'reservation' %}" class="hover:text-amber-400 transition">Stol band qilish</a></li>
+                        <li><a href="{% url 'branch' %}" class="hover:text-amber-400 transition">Filiallarimiz</a></li>
+                        <li><a href="{% url 'about_us' %}" class="hover:text-amber-400 transition">Biz haqimizda</a></li>
+                    </ul>
+                </div>
+
+                <div class="space-y-3">
+                    <h4 class="text-white font-bold uppercase text-xs tracking-widest">Aloqa va Savatcha</h4>
+                    <p class="text-sm"><i class="fa-solid fa-clock text-amber-500 mr-2"></i> Har kuni: 09:00 – 23:00 (24/7 filiallar mavjud)</p>
+                    <div class="pt-2 flex items-center gap-3">
+                        <a href="{% url 'cart' %}" class="bg-amber-500/15 hover:bg-amber-500 text-amber-400 hover:text-white px-4 py-2 rounded-full text-xs font-bold transition">
+                            <i class="fa-solid fa-basket-shopping mr-1.5"></i> Savatchaga o'tish
+                        </a>
+                        <a href="{% url 'contact' %}" class="bg-white/10 hover:bg-white/20 text-white px-4 py-2 rounded-full text-xs font-bold transition">
+                            Bog'lanish
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-8 text-center text-xs text-gray-500">
+                <p>&copy; 2026 Gourmet Oasis. Barcha huquqlar himoyalangan.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
