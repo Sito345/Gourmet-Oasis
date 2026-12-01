@@ -1,145 +1,153 @@
-<div align="center">
+# Gourmet Oasis
 
-  # 🍽️ Gourmet Oasis
-  ### *Where Culinary Art Meets Digital Elegance*
+> **Where Culinary Art Meets Digital Elegance** — A full-stack restaurant web application built with **Python** and **Django**.
 
-  <p>
-    A modern, full-stack restaurant web application built with <strong>Python</strong> and <strong>Django</strong>. Designed to deliver an appetizing digital experience with categorized menus, chef showcases, and effortless content management.
-  </p>
-
-  <!-- Badges -->
-  <p>
-    <img src="https://shields.io" alt="Python" />
-    <img src="https://shields.io" alt="Django" />
-    <img src="https://shields.io" alt="HTML5" />
-    <img src="https://shields.io" alt="CSS3" />
-    <img src="https://shields.io" alt="SQLite" />
-  </p>
-
-  <p>
-    <a href="#-key-features">Features</a> •
-    <a href="#-tech-stack">Tech Stack</a> •
-    <a href="#-project-architecture">Architecture</a> •
-    <a href="#-quick-start">Quick Start</a> •
-    <a href="#-screenshots">Screenshots</a>
-  </p>
-
-</div>
+**Gourmet Oasis** brings the atmosphere and menu of a modern restaurant straight to the web. Designed for speed, clarity, and effortless administration, it provides customers with an intuitive digital menu and team showcase while giving restaurant managers complete control over content through Django's administrative suite.
 
 ---
 
-## 🌟 About The Project
+### Table of Contents
 
-**Gourmet Oasis** brings the warmth and taste of a fine-dining & fast-casual restaurant straight to the web. Whether customers are craving signature burgers, traditional lavash, or exploring the culinary team behind the kitchen, the platform offers a smooth, visually rich, and user-friendly interface.
+- [Overview](#overview)
+- [Core Capabilities](#core-capabilities)
+- [Technology Stack](#technology-stack)
+- [Project Architecture](#project-architecture)
+- [Local Setup & Installation](#local-setup--installation)
+- [Configuration & Admin Access](#configuration--admin-access)
+- [Contributing](#contributing)
 
 ---
 
-## ✨ Key Features
+## Overview
 
-| Feature | Description |
+Modern restaurants require a reliable digital presence that organizes diverse menus without overwhelming the visitor. **Gourmet Oasis** solves this by structuring dishes into distinct culinary categories (`Burgers`, `Lavash`, `Main Menu`), highlighting kitchen and hospitality personnel (`Xodim`), and handling customer interactions through server-side validated forms.
+
+---
+
+## Core Capabilities
+
+| Module | Technical & Functional Description |
 | :--- | :--- |
-| 🍔 **Categorized Digital Menu** | Dynamic menu organized into appetizing categories (`Burgers`, `Lavash`, `Main Menu`) with high-resolution dish photography. |
-| 👨‍🍳 **Meet Our Team (`Xodim`)** | Dedicated showcase highlighting the restaurant's chefs and hospitality staff with profiles and photos. |
-| 📝 **Interactive Forms & Requests** | Built-in Django forms (`forms.py`) for seamless customer inquiries, feedback, or table/order interactions. |
-| ⚙️ **Powerful Admin Dashboard** | Complete backend control via Django Admin to add, edit, or remove dishes, categories, and staff members in seconds. |
-| 📱 **Responsive Design** | Custom-crafted styling (`style.css`) ensuring a crisp look across desktop, tablet, and mobile screens. |
+| **Categorized Menu Engine** | Dynamic database-driven catalog separating signature burgers, traditional lavash, and main courses with structured pricing and descriptions. |
+| **Team & Chef Directory** | Dedicated personnel module (`xodim`) showcasing chefs and staff members with role descriptions and portraits. |
+| **Server-Side Forms** | Built-in Django form handling (`forms.py`) with CSRF protection for customer inquiries, feedback, and service requests. |
+| **Administrative Suite** | Full CRUD (Create, Read, Update, Delete) management via Django Admin for dishes, categories, media assets, and staff records. |
+| **Responsive Layout** | Custom semantic HTML5 templates (`template/`) paired with modular CSS3 (`static/style.css`) optimized across desktop and mobile viewports. |
 
 ---
 
-## 🛠️ Tech Stack
+## Technology Stack
 
-* **Backend Framework:** Python, Django
-* **Frontend:** HTML5, CSS3, Django Template Language (DTL)
-* **Database:** SQLite3
-* **Image & Media Processing:** Pillow
+| Layer | Technologies |
+| :--- | :--- |
+| **Backend** | Python 3.10+, Django |
+| **Frontend** | HTML5, CSS3, Django Template Language (DTL) |
+| **Database** | SQLite3 (Development) |
+| **Media Processing** | Pillow |
 
 ---
 
-## 📂 Project Architecture
+## Project Architecture
 
 ```text
 Gourmet-Oasis/
-├── 📁 app1/                  # Core application logic
-│   ├── 📄 admin.py           # Admin panel configurations
-│   ├── 📄 forms.py           # User & data input forms
-│   ├── 📄 models.py          # Database models (Menu, Burgers, Lavash, Staff)
-│   ├── 📄 urls.py            # App-level routing
-│   ├── 📄 utils.py           # Helper functions & utilities
-│   └── 📄 views.py           # Request handling & business logic
-├── 📁 media/                 # Dynamic media uploads
-│   ├── 📁 burger_images/     # Burger category photos
-│   ├── 📁 lavash_images/     # Lavash category photos
-│   ├── 📁 menu/              # General menu imagery
-│   └── 📁 xodim/             # Staff & chef portraits
-├── 📁 src/                   # Main project settings & WSGI/ASGI entrypoints
-├── 📁 static/                # Static assets (style.css)
-├── 📁 template/              # HTML templates
-├── 📄 manage.py              # Django CLI utility
-└── 📄 requirements.txt       # Python dependencies
+├── app1/                   # Core domain application
+│   ├── migrations/         # Database schema version history
+│   ├── admin.py            # Admin dashboard model registrations
+│   ├── forms.py            # Form definitions and validation rules
+│   ├── models.py           # Relational database models (Menu, Staff, Categories)
+│   ├── urls.py             # Application-level URL routing
+│   ├── utils.py            # Helper utilities and business logic
+│   └── views.py            # Request/response controllers
+├── media/                  # User and admin uploaded media storage
+│   ├── burger_images/      # Burger category assets
+│   ├── lavash_images/      # Lavash category assets
+│   ├── menu/               # General dish photography
+│   └── xodim/              # Staff profile portraits
+├── src/                    # Project-level configuration
+│   ├── asgi.py             # ASGI entry point
+│   ├── settings.py         # Global Django settings and middleware
+│   ├── urls.py             # Root URL dispatcher
+│   └── wsgi.py             # WSGI entry point
+├── static/                 # Static frontend assets
+│   └── style.css           # Global stylesheet
+├── template/               # HTML templates
+├── .gitignore              # Version control exclusion rules
+├── manage.py               # Django command-line management utility
+└── requirements.txt        # Pinned Python package dependencies
 ```
 
 ---
 
-## 🚀 Quick Start
+## Local Setup & Installation
 
-Follow these simple steps to get a local copy up and running on your machine.
+### Prerequisites
 
-### 1️⃣ Clone the Repository
-```bash
-git clone https://github.com
-cd Gourmet-Oasis
-```
+* **Python 3.10** or higher
+* **pip** (Python package manager)
+* **Git**
 
-### 2️⃣ Set Up Virtual Environment
-* **Windows:**
-  ```bash
-  python -m venv venv
-  venv\Scripts\activate
-  ```
-* **macOS / Linux:**
-  ```bash
-  python3 -m venv venv
-  source venv/bin/activate
-  ```
+### Step-by-Step Guide
 
-### 3️⃣ Install Dependencies
-```bash
-pip install -r requirements.txt
-```
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com
+   cd Gourmet-Oasis
+   ```
 
-### 4️⃣ Run Migrations & Start Server
-```bash
-python manage.py migrate
-python manage.py runserver
-```
+2. **Initialize and activate a virtual environment**
+   * **Windows (Command Prompt / PowerShell):**
+     ```bash
+     python -m venv venv
+     venv\Scripts\activate
+     ```
+   * **macOS / Linux:**
+     ```bash
+     python3 -m venv venv
+     source venv/bin/activate
+     ```
 
-> 🌐 **Live Local URL:** `http://127.0.0`  
-> 🔐 **Admin Panel:** `http://127.0.0admin/`
+3. **Install required packages**
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+4. **Apply database migrations**
+   ```bash
+   python manage.py migrate
+   ```
+
+5. **Start the development server**
+   ```bash
+   python manage.py runserver
+   ```
+
+> [!TIP]
+> Once the server is running, open `http://127.0.0` in your browser to view the live application.
 
 ---
 
-## 📸 Screenshots
+## Configuration & Admin Access
 
-> *Tip: Upload screenshots of your Home Page, Menu Section, and Admin Panel to a folder (e.g., `screenshots/`) and link them below to make your repo stand out even more!*
+To manage menu items, upload dish photos, or add staff profiles through the built-in admin panel:
 
-| Home Page | Digital Menu |
-| :---: | :---: |
-| ![Home Page](https://placeholder.com) | ![Menu Page](https://placeholder.com) |
+1. Create an administrative account:
+   ```bash
+   python manage.py createsuperuser
+   ```
+2. Navigate to `http://127.0.0admin/` and sign in with your credentials.
+
+> [!NOTE]
+> Make sure `DEBUG = True` is set in `src/settings.py` during local development so Django serves files from the `media/` and `static/` directories automatically.
 
 ---
 
-## 🤝 Contributing
+## Contributing
 
-Contributions make the open-source community an amazing place to learn, inspire, and create. Any contributions you make are **greatly appreciated**!
+Contributions, bug reports, and feature enhancements are welcome.
 
-1. Fork the Project
-2. Create your Feature Branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your Changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the Branch (`git push origin feature/AmazingFeature`)
+1. Fork the repository (`https://github.com`)
+2. Create a feature branch (`git checkout -b feature/your-feature-name`)
+3. Commit your changes (`git commit -m "feat: add meaningful description"`)
+4. Push to your branch (`git push origin feature/your-feature-name`)
 5. Open a Pull Request
-
----
-
-<div align="center">
-  Made with ❤️ and ☕ using <strong>Django</strong>
-</div>
